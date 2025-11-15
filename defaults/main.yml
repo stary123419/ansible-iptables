@@ -1,0 +1,9 @@
+# iptables_rules:
+#   - name: Allow SSH from trusted IPs for IPv6
+#     IPv6: true, если не определено, то используется IPv4
+#     rules:
+#       - "-A INPUT"
+#       - "-p tcp"
+#       - "-s 0.0.0.0/0"
+#       - "--dport 22"
+#       - "-j ACCEPT"

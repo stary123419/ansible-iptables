@@ -1,0 +1,21 @@
+- name: ensure iptables is installed
+  apt:
+    name: iptables
+    state: present
+    update_cache: true
+
+- name: create iptables rules
+  template:
+    src: iptables.rules.j2
+    dest: /etc/iptables.rules.sh
+    owner: root
+    group: root
+    mode: 'u+x'
+  notify: restart iptables
+
+- name: create iptables-rules unit
+  template:
+    src: iptables.unit.j2
+    dest: /etc/systemd/system/iptables-rules.service
+    mode: '0644'
+  notify: restart iptables

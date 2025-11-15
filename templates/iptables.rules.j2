@@ -1,0 +1,8 @@
+#jinja2: trim_blocks: True, lstrip_blocks: True
+#!/bin/bash
+# {{ ansible_managed }}
+
+{% for chain in iptables_rules %}
+    {% set firewall_cmd = 'ip6tables' if chain.IPv6 is defined and chain.IPv6 else 'iptables' %}
+{{ firewall_cmd }} {{ chain.rules | join(' ') }} -m comment --comment "{{ chain.name }}"
+{% endfor %}
